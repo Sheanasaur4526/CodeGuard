@@ -105,10 +105,6 @@ function stopRoomListeners() {
     }
 }
 
-//submmision
-
-const submissionList = document.getElementById("submissionList");
-
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -118,66 +114,6 @@ function escapeHTML(value) {
         "'": "&#39;"
     })[char]);
 }
-
-if (submissionList) {
-    onSnapshot(
-        collection(db, "submissions"),
-        (snapshot) => {
-            if (snapshot.empty) {
-                submissionList.innerHTML = "No submissions yet.";
-                return;
-            }
-
-            const submissions = snapshot.docs
-                .map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                }))
-                .sort((a, b) => {
-                    const timeA = a.submittedAt?.toMillis?.() ?? 0;
-                    const timeB = b.submittedAt?.toMillis?.() ?? 0;
-                    return timeB - timeA;
-                });
-
-            submissionList.innerHTML = submissions.map(sub => {
-                const date = sub.submittedAt?.toDate
-                    ? sub.submittedAt.toDate().toLocaleString()
-                    : "Saving timestamp...";
-
-                return `
-                    <div class="submission-item">
-                        <h3>${escapeHTML(sub.username || "Unknown student")}</h3>
-                        <p><strong>Room:</strong>
-                            ${escapeHTML(sub.roomCode || "N/A")}
-                        </p>
-                        <p><strong>File:</strong>
-                            ${escapeHTML(sub.fileName || "main.c")}
-                        </p>
-                        <p><strong>Submitted:</strong>
-                            ${escapeHTML(date)}
-                        </p>
-                        <p><strong>Status:</strong>
-                            ${escapeHTML(sub.status || "SUBMITTED")}
-                        </p>
-
-                        <details>
-                            <summary>View submitted code</summary>
-                            <pre class="submitted-code">${escapeHTML(
-                                sub.sourceCode || ""
-                            )}</pre>
-                        </details>
-                    </div>
-                `;
-            }).join("");
-        },
-        (error) => {
-            console.error("Failed to load submissions:", error);
-            submissionList.textContent =
-                "Unable to load submissions. Check Firestore permissions.";
-        }
-    );
-}
-
 
 /* =========================
    GET CURRENT TEACHER
