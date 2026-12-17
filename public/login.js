@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const roomCode = document.getElementById("roomCode")?.value.trim();
 
         if (!username || !roomCode) {
-            alert("Please enter username and room code");
+            alert("Please enter username and activity code");
             return;
         }
 
@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const snapshot = await getDocs(q);
 
             if (snapshot.empty) {
-                alert("Room does not exist!");
+                alert("Activity does not exist!");
                 return;
             }
 
@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("Student join error:", error);
-            alert("Error joining room.");
+            alert("Error joining activity.");
         }
     });
 });

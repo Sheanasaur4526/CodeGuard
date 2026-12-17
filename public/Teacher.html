@@ -20,8 +20,8 @@
         </div>
 
         <ul>
-            <li onclick="showCreateRoom()">➕ Create Room</li>
-            <li onclick="showRooms()">🏫 Rooms</li>
+            <li onclick="showCreateRoom()">➕ Create Activity</li>
+            <li onclick="showRooms()">🏫 Activities</li>
             <li onclick="showGradesPage()" style="cursor: pointer;">
     📁 Grades
 </li>
@@ -44,35 +44,35 @@
                 <!-- CREATE ROOM -->
                 <div class="card create-room">
 
-                    <h2>Create Room</h2>
+                    <h2>Create Activity</h2>
 
-                    <label for="roomCode">Room Code</label>
+                    <label for="roomCode">Activity Code</label>
                     <input
                         type="text"
                         id="roomCode"
                         readonly
-                        placeholder="Generate a room code..."
+                        placeholder="Generate an activity code..."
                     >
 
-                    <label for="roomTitle">Room Title</label>
+                    <label for="roomTitle">Activity Title</label>
                     <input
                         type="text"
                         id="roomTitle"
-                        placeholder="Enter room title..."
+                        placeholder="Enter activity title..."
                     >
 
                     <button
                         type="button"
                         onclick="generateRoomCode()"
                     >
-                        Generate Room Code
+                        Generate Activity Code
                     </button>
 
                     <button
                         type="button"
                         onclick="saveRoom()"
                     >
-                        Create Room
+                        Create Activity
                     </button>
 
                 </div>
@@ -91,11 +91,11 @@
         <!-- Room Filter -->
         <div class="submission-filter">
             <label for="submissionRoomFilter">
-                Filter submissions by room:
+                Filter submissions by activity:
             </label>
 
             <select id="submissionRoomFilter">
-                <option value="">All Rooms</option>
+                <option value="">All Activities</option>
             </select>
 
             <button
@@ -139,7 +139,7 @@
         <div id="roomDashboard" style="display: none;">
 
             <button type="button" onclick="backToRooms()">
-                ← Back to Rooms
+                ← Back to Activities
             </button>
 
             <h1 id="selectedRoomTitle"></h1>
@@ -148,7 +148,7 @@
 
                 <!-- ACTIVITY -->
                 <div class="card">
-                    <h2>Activity</h2>
+                    <h2>Instructions</h2>
 
                     <textarea
                         id="roomActivityInput"
@@ -198,7 +198,7 @@
                     <h2>Students</h2>
 
                     <div id="studentList">
-                        No students have joined this room.
+                        No students have joined this activity.
                     </div>
                 </div>
 

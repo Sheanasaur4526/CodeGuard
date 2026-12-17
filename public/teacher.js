@@ -69,7 +69,7 @@ window.showCreateRoom = function () {
     stopRoomListeners();
     hideExtraPages();
 
-    document.getElementById("pageTitle").textContent = "Create Room";
+    document.getElementById("pageTitle").textContent = "Create Activity";
 
     document.getElementById("dashboardPage").style.display = "block";
     document.getElementById("roomsPage").style.display = "none";
@@ -80,7 +80,7 @@ window.showRooms = async function () {
     stopRoomListeners();
     hideExtraPages();
 
-    document.getElementById("pageTitle").textContent = "My Rooms";
+    document.getElementById("pageTitle").textContent = "My Activities";
 
     document.getElementById("dashboardPage").style.display = "none";
     document.getElementById("roomDashboard").style.display = "none";
@@ -269,7 +269,7 @@ document.getElementById("roomActivityInput")?.addEventListener("input", () => {
 
 document.getElementById("roomSaveActivityBtn")?.addEventListener("click", async () => {
     if (!currentRoom?.id) {
-        setRoomActivityMessage("Open a room first.", true);
+        setRoomActivityMessage("Open an activity first.", true);
         return;
     }
 
@@ -282,11 +282,11 @@ document.getElementById("roomSaveActivityBtn")?.addEventListener("click", async 
         await updateDoc(doc(db, "rooms", currentRoom.id), { activity });
 
         currentRoom.activity = activity;
-        setRoomActivityMessage("Activity saved. Students see the change right away.");
+        setRoomActivityMessage("Instructions saved. Students see the change right away.");
     } catch (error) {
         console.error("Could not save activity:", error);
         setRoomActivityMessage(
-            "Could not save the activity. Check your connection and Firestore permissions.",
+            "Could not save the instructions. Check your connection and Firestore permissions.",
             true
         );
     } finally {
@@ -328,7 +328,7 @@ document.getElementById("roomAddRubricBtn")?.addEventListener("click", () => {
 
 document.getElementById("roomSaveRubricBtn")?.addEventListener("click", async () => {
     if (!currentRoom?.id) {
-        setRoomRubricMessage("Open a room first.", true);
+        setRoomRubricMessage("Open an activity first.", true);
         return;
     }
 
@@ -381,12 +381,12 @@ window.saveRoom = async function () {
     const rubricItems = [{ title: CORRECTNESS_TITLE, percent: 100 }];
 
     if (!roomCode) {
-        alert("Generate a room code first!");
+        alert("Generate an activity code first!");
         return;
     }
 
     if (!roomTitle) {
-        alert("Enter room title!");
+        alert("Enter activity title!");
         return;
     }
 
@@ -403,8 +403,8 @@ window.saveRoom = async function () {
         });
 
         alert(
-            "Room created successfully! Add the activity, test cases " +
-            "and rubrics inside the room."
+            "Activity created successfully! Add the instructions, test cases " +
+            "and rubrics inside the activity."
         );
 
         document.getElementById("roomCode").value = "";
@@ -432,7 +432,7 @@ async function loadRooms() {
     if (!teacher) return;
 
     const roomList = document.getElementById("roomList");
-    roomList.textContent = "Loading rooms...";
+    roomList.textContent = "Loading activities...";
 
     try {
         const q = query(
@@ -445,7 +445,7 @@ async function loadRooms() {
 
         if (snapshot.empty) {
             const message = document.createElement("p");
-            message.textContent = "No rooms yet.";
+            message.textContent = "No activities yet.";
             roomList.appendChild(message);
             return;
         }
@@ -460,10 +460,10 @@ async function loadRooms() {
             info.className = "room-info";
 
             const title = document.createElement("h3");
-            title.textContent = room.roomTitle || "Untitled Room";
+            title.textContent = room.roomTitle || "Untitled Activity";
 
             const code = document.createElement("p");
-            code.textContent = "Room Code: " + (room.roomCode || "");
+            code.textContent = "Activity Code: " + (room.roomCode || "");
 
             info.append(title, code);
 
@@ -497,7 +497,7 @@ async function loadRooms() {
 
     } catch (error) {
         console.error("Failed to load rooms:", error);
-        roomList.textContent = "Failed to load rooms.";
+        roomList.textContent = "Failed to load activities.";
     }
 }
 
@@ -697,7 +697,7 @@ window.openRoom = async function (roomId) {
         const roomSnap = await getDoc(roomRef);
 
         if (!roomSnap.exists()) {
-            alert("Room not found in Firestore.");
+            alert("Activity not found in Firestore.");
             return;
         }
 
@@ -719,7 +719,7 @@ window.openRoom = async function (roomId) {
                 roomDashboard: !!roomDashboard
             });
 
-            alert("Room dashboard HTML elements are missing. Check teacher.html.");
+            alert("Activity dashboard HTML elements are missing. Check teacher.html.");
             return;
         }
 
@@ -761,7 +761,7 @@ window.openRoom = async function (roomId) {
 
     } catch (error) {
         console.error("Failed to open room:", error);
-        alert("Failed to open room: " + error.message);
+        alert("Failed to open activity: " + error.message);
     }
 };
 
@@ -783,7 +783,7 @@ function loadStudents(roomCode) {
     }
 
     if (!roomCode) {
-        studentList.textContent = "This room has no room code.";
+        studentList.textContent = "This activity has no activity code.";
         return;
     }
 
@@ -801,7 +801,7 @@ function loadStudents(roomCode) {
 
             if (snapshot.empty) {
                 studentList.textContent =
-                    "No students have joined this room.";
+                    "No students have joined this activity.";
                 return;
             }
 
@@ -863,7 +863,7 @@ window.loadRoomTestCases = async function (roomId) {
         const roomSnap = await getDoc(doc(db, "rooms", roomId));
 
         if (!roomSnap.exists()) {
-            container.textContent = "Room not found.";
+            container.textContent = "Activity not found.";
             return;
         }
 
@@ -957,7 +957,7 @@ window.backToRooms = function () {
     document.getElementById("roomDashboard").style.display = "none";
     document.getElementById("roomsPage").style.display = "block";
 
-    document.getElementById("pageTitle").textContent = "My Rooms";
+    document.getElementById("pageTitle").textContent = "My Activities";
 
     currentRoom = null;
 };
@@ -968,7 +968,7 @@ window.backToRooms = function () {
 
 window.deleteRoom = async function (roomId) {
     const confirmed = confirm(
-        "Are you sure you want to delete this room?"
+        "Are you sure you want to delete this activity?"
     );
 
     if (!confirmed) return;
@@ -982,15 +982,15 @@ window.deleteRoom = async function (roomId) {
 
             document.getElementById("roomDashboard").style.display = "none";
             document.getElementById("roomsPage").style.display = "block";
-            document.getElementById("pageTitle").textContent = "My Rooms";
+            document.getElementById("pageTitle").textContent = "My Activities";
         }
 
-        alert("Room deleted successfully.");
+        alert("Activity deleted successfully.");
         await loadRooms();
 
     } catch (error) {
         console.error("Failed to delete room:", error);
-        alert("Failed to delete room.");
+        alert("Failed to delete activity.");
     }
 };
 
@@ -1085,7 +1085,7 @@ if (roomFilter) {
 
     const allOption = document.createElement("option");
     allOption.value = "";
-    allOption.textContent = "All Rooms";
+    allOption.textContent = "All Activities";
     roomFilter.appendChild(allOption);
 
     roomOptions.forEach((room) => {
@@ -1112,7 +1112,7 @@ if (roomFilter) {
 
 
         if (roomCodes.size === 0) {
-            list.textContent = "You have not created any rooms yet.";
+            list.textContent = "You have not created any activities yet.";
             return;
         }
 
@@ -1186,7 +1186,7 @@ if (
 
             const room = document.createElement("p");
             room.textContent =
-                "Room: " + (submission.roomCode || "N/A");
+                "Activity: " + (submission.roomCode || "N/A");
 
             const submitted = document.createElement("p");
             submitted.textContent = "Status: Submitted";
@@ -1271,7 +1271,7 @@ window.showSubmissionDetails = async function (submission) {
         "Student submission"
     );
 
-    addText("p", `Room: ${submission.roomCode || "N/A"}`);
+    addText("p", `Activity: ${submission.roomCode || "N/A"}`);
 
     addText(
         "p",
@@ -1296,7 +1296,7 @@ window.showSubmissionDetails = async function (submission) {
         console.error("Could not load room rubric:", error);
     }
 
-    addText("h4", "Room Rubric");
+    addText("h4", "Activity Rubric");
 
     const rubricItems = getRubricItems(roomData);
 
@@ -1422,7 +1422,7 @@ window.showSubmissionDetails = async function (submission) {
     if (gradedItems.length === 0) {
         addText(
             "p",
-            "This room only has the Correctness rubric, so the grade comes from the test results."
+            "This activity only has the Correctness rubric, so the grade comes from the test results."
         );
     }
 

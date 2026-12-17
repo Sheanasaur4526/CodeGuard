@@ -158,7 +158,7 @@ async function registerStudentInRoom() {
         );
 
         writeTerminal(
-            "Join a room with a valid room code and username first.",
+            "Join an activity with a valid activity code and username first.",
             "error"
         );
 
@@ -166,7 +166,7 @@ async function registerStudentInRoom() {
     }
 
     try {
-        writeTerminal("Checking room membership...");
+        writeTerminal("Checking activity membership...");
 
         // Confirm that the room exists.
         const roomQuery = query(
@@ -178,7 +178,7 @@ async function registerStudentInRoom() {
 
         if (roomSnapshot.empty) {
             writeTerminal(
-                "Room not found. Please check your room code.",
+                "Activity not found. Please check your activity code.",
                 "error"
             );
             return;
@@ -196,7 +196,7 @@ async function registerStudentInRoom() {
 
         if (!membershipSnapshot.empty) {
             console.log("Student is already registered:", username);
-            writeTerminal("Room membership verified.", "success");
+            writeTerminal("Activity membership verified.", "success");
             return;
         }
 
@@ -212,7 +212,7 @@ async function registerStudentInRoom() {
             username
         });
 
-        writeTerminal("Successfully joined room.", "success");
+        writeTerminal("Successfully joined activity.", "success");
 
     } catch (error) {
         console.error("Student room registration failed:", error);
@@ -361,12 +361,12 @@ function startRoomLiveSync() {
 
 async function loadRoomFile() {
     if (!roomCode) {
-        alert("No room selected. Please join a room first.");
+        alert("No activity selected. Please join an activity first.");
         return;
     }
 
     try {
-        writeTerminal("Loading room activity...");
+        writeTerminal("Loading activity...");
 
         const roomQuery = query(
             collection(db, "rooms"),
@@ -376,7 +376,7 @@ async function loadRoomFile() {
         const snapshot = await getDocs(roomQuery);
 
         if (snapshot.empty) {
-            writeTerminal("Room not found in Firebase.", "error");
+            writeTerminal("Activity not found in Firebase.", "error");
             return;
         }
 
@@ -398,12 +398,12 @@ async function loadRoomFile() {
         startRoomLiveSync();
 
         clearTerminal();
-        writeTerminal("Room activity loaded successfully.", "success");
+        writeTerminal("Activity loaded successfully.", "success");
 
     } catch (error) {
         console.error("Error loading room activity:", error);
         writeTerminal(
-            `Failed to load room activity: ${error.message}`,
+            `Failed to load activity: ${error.message}`,
             "error"
         );
     }
@@ -703,7 +703,7 @@ async function runAutomatedTests() {
     if (isTesting) return;
 
     if (!roomCode) {
-        alert("Please join a room before running tests.");
+        alert("Please join an activity before running tests.");
         return;
     }
 
@@ -765,7 +765,7 @@ async function runAutomatedTests() {
         const roomSnapshot = await getDocs(roomQuery);
 
         if (roomSnapshot.empty) {
-            throw new Error("Room not found. Check your room code.");
+            throw new Error("Activity not found. Check your activity code.");
         }
 
         const room = roomSnapshot.docs[0].data();
@@ -778,7 +778,7 @@ async function runAutomatedTests() {
 
         if (!Array.isArray(testCases) || testCases.length === 0) {
             throw new Error(
-                "Your teacher has not added any test cases to this room."
+                "Your teacher has not added any test cases to this activity."
             );
         }
 
@@ -1130,8 +1130,8 @@ document.addEventListener("fullscreenchange", () => {
 function initializeStudentUI() {
     if ($("roomTitle")) {
         $("roomTitle").textContent = roomCode
-            ? `Room: ${roomCode}`
-            : "Room: (no room)";
+            ? `Activity: ${roomCode}`
+            : "Activity: (no activity)";
     }
 
     if ($("studentName")) {
@@ -1193,7 +1193,7 @@ if (submitBtn) {
             document.querySelector("textarea");
 
         if (!roomCode || !username || !editor || !editor.value.trim()) {
-            alert("Missing room, username, or source code.");
+            alert("Missing activity, username, or source code.");
             return;
         }
 
@@ -1297,7 +1297,7 @@ const logoutBtn = $("logoutBtn");
 if (logoutBtn) {
     logoutBtn.addEventListener("click", async () => {
         if (!confirm(
-            "Log out of this room? Code you have not submitted will be lost."
+            "Log out of this activity? Code you have not submitted will be lost."
         )) {
             return;
         }
