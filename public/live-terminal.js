@@ -88,6 +88,17 @@ export function runLiveProgram({ api, filename, source, terminal, onEnd }) {
 
     let stopRequested = false;
 
+    // Closing the tab or window ends the running program on the server.
+    window.addEventListener("pagehide", () => {
+        if (!finished && sessionId) {
+            try {
+                navigator.sendBeacon(`${api}/session/${sessionId}/kill`);
+            } catch {
+                // Ignore: the server also stops idle programs by itself.
+            }
+        }
+    });
+
     async function stop() {
         if (finished) return;
         stopped = true;

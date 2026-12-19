@@ -1,4 +1,4 @@
-import { auth, db } from "./firebase.js";
+import { auth, db, authReady } from "./firebase.js";
 
 import {
     createUserWithEmailAndPassword,
@@ -42,6 +42,7 @@ window.loginTeacher = async function () {
         // TRY LOGIN FIRST
         // =========================
         try {
+            await authReady;
             userCredential = await signInWithEmailAndPassword(auth, email, password);
             console.log("Teacher logged in");
         } catch (err) {
@@ -73,7 +74,7 @@ window.loginTeacher = async function () {
             });
         }
 
-        localStorage.setItem("teacherId", uid);
+        sessionStorage.setItem("teacherId", uid);
 
         alert("Success!");
         window.location.href = "Teacher.html";
@@ -138,9 +139,9 @@ document.addEventListener("DOMContentLoaded", () => {
             // =========================
             // SESSION
             // =========================
-            localStorage.setItem("username", username);
-            localStorage.setItem("roomCode", roomCode);
-            localStorage.setItem("roomDocId", roomId);
+            sessionStorage.setItem("username", username);
+            sessionStorage.setItem("roomCode", roomCode);
+            sessionStorage.setItem("roomDocId", roomId);
 
             window.location.href = "Student.html";
 
@@ -149,4 +150,10 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("Error joining activity.");
         }
     });
+});
+
+// Old versions kept the login in localStorage, which survives closing the
+// tab. Remove anything left over so those sessions end too.
+["teacherId", "username", "roomCode", "roomDocId"].forEach((key) => {
+    try { localStorage.removeItem(key); } catch { /* ignore */ }
 });

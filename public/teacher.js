@@ -5,6 +5,7 @@ console.log("Teacher JS Loaded");
 ========================= */
 
 import { db, auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
     collection,
@@ -114,6 +115,14 @@ function escapeHTML(value) {
         "'": "&#39;"
     })[char]);
 }
+
+// The teacher login lasts only while this tab is open. If there is no
+// login (tab closed and reopened, or signed out), go to the login page.
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.replace("index.html");
+    }
+});
 
 /* =========================
    GET CURRENT TEACHER

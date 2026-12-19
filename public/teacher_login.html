@@ -261,7 +261,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/fireba
 import {
     getAuth,
     GoogleAuthProvider,
-    signInWithPopup
+    signInWithPopup,
+    setPersistence,
+    browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const firebaseConfig = {
@@ -286,6 +288,8 @@ button.addEventListener("click", async () => {
     errorBox.style.display = "none";
 
     try {
+        // Sign-in lasts only until this tab is closed.
+        await setPersistence(auth, browserSessionPersistence);
         const result = await signInWithPopup(auth, provider);
         const user = result.user;
 

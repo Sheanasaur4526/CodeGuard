@@ -33,12 +33,24 @@ if (COMPILER_API) {
 // ==================================================
 
 const roomCode = (
-    localStorage.getItem("roomCode") || ""
+    sessionStorage.getItem("roomCode") || ""
 ).trim().toUpperCase();
 
 const username = (
-    localStorage.getItem("username") || ""
+    sessionStorage.getItem("username") || ""
 ).trim();
+
+// Old versions kept the login in localStorage, which survives closing the
+// tab. Remove anything left over so those sessions end too.
+["roomCode", "username", "roomDocId"].forEach((key) => {
+    try { localStorage.removeItem(key); } catch { /* ignore */ }
+});
+
+// No login in this tab (for example it was closed and reopened): go back
+// to the join page instead of showing an empty workspace.
+if (!roomCode || !username) {
+    window.location.replace("index.html");
+}
 
 let tabSwitchCount = 0;
 let focusLossCount = 0;
@@ -1179,11 +1191,11 @@ if (submitBtn) {
         if (submitBtn.disabled) return;
 
         const roomCode = (
-            localStorage.getItem("roomCode") || ""
+            sessionStorage.getItem("roomCode") || ""
         ).trim().toUpperCase();
 
         const username = (
-            localStorage.getItem("username") || ""
+            sessionStorage.getItem("username") || ""
         ).trim();
 
         // Find the student's code editor.
@@ -1317,9 +1329,10 @@ if (logoutBtn) {
             // Ignore: we are leaving the page anyway.
         }
 
-        ["roomCode", "username", "roomDocId"].forEach(key =>
-            localStorage.removeItem(key)
-        );
+        ["roomCode", "username", "roomDocId"].forEach(key => {
+            sessionStorage.removeItem(key);
+            localStorage.removeItem(key);
+        });
 
         window.location.href = "index.html";
     });

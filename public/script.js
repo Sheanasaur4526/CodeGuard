@@ -2,7 +2,7 @@ console.log("SCRIPT FILE ACTIVE");
 window.testGlobal = "OK";
 
 
-import { auth } from "./firebase.js";
+import { auth, authReady } from "./firebase.js";
 import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 window.loginTeacher = async function () {
@@ -10,6 +10,7 @@ window.loginTeacher = async function () {
     const password = document.getElementById("teacherPassword").value.trim();
 
     try {
+        await authReady;
         await signInWithEmailAndPassword(auth, email, password);
 
         alert("Login successful!");
